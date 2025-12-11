@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: product-deal-extractor
+    env: python
+    plan: starter
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "true"
+    # Install system packages required for Chromium
+    apt_packages:
+      - chromium-browser
+      - chromium-driver
+      - libnss3
+      - libxss1
+      - libasound2
+      - libatk1.0-0
+      - libatk-bridge2.0-0
+      - libcups2
+      - libxtst6
+      - libxrandr2
+      - libxinerama1
+      - libxkbcommon0
+      - libpango1.0-0
+      - libxcomposite1
+      - libxcursor1
+      - libxi6
+      - fonts-liberation
+      - libappindicator3-1
+      - libindicator3-7
+      - xdg-utils
+      - ca-certificates
