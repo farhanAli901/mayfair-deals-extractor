@@ -15,7 +15,6 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from webdriver_manager.chrome import ChromeDriverManager
 import re
 from dotenv import load_dotenv
 
@@ -46,17 +45,9 @@ class ProductDealAgent:
         # Set Chromium binary location for Linux environments (Render uses Linux)
         chrome_options.binary_location = "/usr/bin/chromium"
         
-        # Try to use chromedriver from system path on Render
-        try:
-            service = Service("/usr/bin/chromedriver")
-            self.driver = webdriver.Chrome(service=service, options=chrome_options)
-        except:
-            # Fallback: let it auto-detect
-            try:
-                self.driver = webdriver.Chrome(options=chrome_options)
-            except Exception as e:
-                print(f"Failed to initialize Chrome: {e}")
-                raise
+        # Use chromedriver from system path on Render
+        service = Service("/usr/bin/chromedriver")
+        self.driver = webdriver.Chrome(service=service, options=chrome_options)
         
     def close_browser(self):
         """Close the browser"""
