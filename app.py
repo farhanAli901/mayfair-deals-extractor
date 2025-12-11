@@ -46,18 +46,17 @@ class ProductDealAgent:
         # Set Chromium binary location for Linux environments (Render uses Linux)
         chrome_options.binary_location = "/usr/bin/chromium"
         
-        # Use chromedriver from system path on Render
+        # Try to use chromedriver from system path on Render
         try:
-            self.driver = webdriver.Chrome(options=chrome_options)
+            service = Service("/usr/bin/chromedriver")
+            self.driver = webdriver.Chrome(service=service, options=chrome_options)
         except:
-            # Fallback to explicit path if standard doesn't work
+            # Fallback: let it auto-detect
             try:
-                service = Service("/usr/bin/chromedriver")
-                self.driver = webdriver.Chrome(service=service, options=chrome_options)
-            except:
-                # Last resort - let webdriver_manager handle it
-                service = Service(ChromeDriverManager().install())
-                self.driver = webdriver.Chrome(service=service, options=chrome_options)
+                self.driver = webdriver.Chrome(options=chrome_options)
+            except Exception as e:
+                print(f"Failed to initialize Chrome: {e}")
+                raise
         
     def close_browser(self):
         """Close the browser"""
